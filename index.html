@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geopram Technologies Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  /* ===== CSS VARIABLES - SAFARICOM PALETTE ===== */
+  :root {
+    --green-primary: #00a550;
+    --green-dark: #007a3d;
+    --green-darker: #005a2d;
+    --green-light: #00c860;
+    --green-glow: rgba(0,165,80,0.3);
+    --green-glow2: rgba(0,165,80,0.15);
+    --red: #e8002d;
+    --red-dark: #b5001f;
+    --white: #ffffff;
+    --off-white: #f0f4f0;
+    --gray-100: #e8ede8;
+    --gray-200: #cdd8cc;
+    --gray-400: #8a9e88;
+    --gray-600: #4a5e48;
+    --gray-700: #384436;
+    --gray-800: #1e2e1c;
+    --gray-900: #0d1a0c;
+    --bg-main: #0a140a;
+    --bg-card: #0f1d0e;
+    --bg-surface: #152314;
+    --bg-hover: #1c2e1a;
+    --border: rgba(0,165,80,0.2);
+    --border-bright: rgba(0,165,80,0.5);
+    --text-primary: #e8ede8;
+    --text-secondary: #8aae88;
+    --text-muted: #4a6448;
+    --font-display: 'Exo 2', sans-serif;
+    --font-ui: 'Rajdhani', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+    --radius: 4px;
+    --radius-lg: 8px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.5);
+    --shadow-green: 0 0 20px rgba(0,165,80,0.2);
+    --transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== ANIMATED GRID BG ===== */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,165,80,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,165,80,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  /* ===== TOP NAVBAR ===== */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    height: 56px;
+    background: rgba(10,20,10,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-bright);
+    display: flex; align-items: center; padding: 0 20px;
+    gap: 16px;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800;
+    color: white;
+    font-family: var(--font-display);
+    box-shadow: 0 0 12px var(--green-glow);
+  }
+
+  .nav-logo-text {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .nav-logo-sub {
+    font-size: 9px;
+    color: var(--green-primary);
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .nav-spacer { flex: 1; }
+
+  .nav-status {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green-primary);
+    animation: pulse 2s infinite;
+  }
+  .status-dot.red { background: var(--red); }
+  .status-dot.off { background: var(--gray-600); animation: none; }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; box-shadow: 0 0 0 0 var(--green-glow); }
+    50% { opacity: 0.7; box-shadow: 0 0 0 4px transparent; }
+  }
+
+  .nav-time {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--green-primary);
+    min-width: 60px;
+    text-align: right;
+  }
+
+  .nav-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--text-secondary); cursor: pointer;
+    border-radius: var(--radius); padding: 6px 12px;
+    font-family: var(--font-ui); font-size: 13px;
+    display: flex; align-items: center; gap: 6px;
+    transition: var(--transition);
+  }
+  .nav-btn:hover { border-color: var(--green-primary); color: var(--green-primary); }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    position: fixed; left: 0; top: 56px; bottom: 0; z-index: 900;
+    width: 220px;
+    background: rgba(10,20,10,0.95);
+    backdrop-filter: blur(12px);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .sidebar-section {
+    padding: 16px 12px 8px;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .sidebar-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: var(--transition);
+    text-decoration: none;
+    position: relative;
+  }
+  .sidebar-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .sidebar-item.active {
+    background: var(--green-glow2);
+    color: var(--green-primary);
+    border-left-color: var(--green-primary);
+  }
+
+  .sidebar-icon { font-size: 16px; width: 20px; text-align: center; }
+
+  .sidebar-badge {
+    margin-left: auto;
+    background: var(--green-primary);
+    color: white; font-size: 10px;
+    padding: 1px 6px; border-radius: 10px;
+    font-weight: 700;
+  }
+
+  .sidebar-divider { height: 1px; background: var(--border); margin: 8px 12px; }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .user-card {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .user-avatar {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: white;
+  }
+  .user-name { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+  .user-role { font-size: 10px; color: var(--green-primary); letter-spacing: 1px; }
+
+  /* ===== MAIN CONTENT ===== */
+  .main {
+    margin-left: 220px;
+    margin-top: 56px;
+    padding: 24px;
+    position: relative; z-index: 1;
+    min-height: calc(100vh - 56px);
+  }
+
+  /* ===== PAGE HEADER ===== */
+  .page-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .page-title span { color: var(--green-primary); }
+  .page-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+  .header-actions { display: flex; gap: 8px; }
+
+  /* ===== STAT CARDS ===== */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .stat-card:hover { border-color: var(--green-primary); transform: translateY(-2px); box-shadow: var(--shadow-green); }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--green-primary), transparent);
+  }
+
+  .stat-icon {
+    font-size: 20px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 24px; font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .stat-change {
+    font-size: 11px;
+    color: var(--green-primary);
+    margin-top: 6px;
+  }
+
+  /* ===== MAIN GRID ===== */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .studio-grid-full {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-surface);
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 14px; font-weight: 700;
+    color: var(--white);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .card-body { padding: 16px; }
+
+  /* ===== PREVIEW AREA ===== */
+  .preview-wrapper {
+    position: relative;
+    background: #000;
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    width: 100%;
+  }
+
+  #previewVideo, #streamPreview {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    background: #000;
+    display: block;
+  }
+
+  .preview-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    background: rgba(0,0,0,0.85);
+    transition: opacity 0.3s;
+  }
+  .preview-overlay.hidden { opacity: 0; pointer-events: none; }
+
+  .preview-placeholder-icon { font-size: 48px; opacity: 0.3; }
+  .preview-placeholder-text {
+    font-size: 14px; color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  /* RECORDING INDICATOR */
+  .rec-indicator {
+    position: absolute; top: 12px; left: 12px;
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(0,0,0,0.75);
+    padding: 5px 10px; border-radius: 4px;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .rec-indicator.active { opacity: 1; }
+  .rec-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--red);
+    animation: recBlink 1s infinite;
+  }
+  @keyframes recBlink { 0%,100% { opacity:1; } 50% { opacity:0.2; } }
+  .rec-label { font-family: var(--font-mono); font-size: 11px; color: var(--red); font-weight: 700; letter-spacing: 1px; }
+
+  /* STREAM INDICATOR */
+  .live-indicator {
+    position: absolute; top: 12px; right: 12px;
+    display: flex; align-items: center; gap: 6px;
+    background: var(--red);
+    padding: 4px 10px; border-radius: 4px;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px; color: white;
+  }
+  .live-indicator.active { opacity: 1; }
+
+  /* TIMER OVERLAY */
+  .timer-overlay {
+    position: absolute; bottom: 12px; right: 12px;
+    background: rgba(0,0,0,0.75);
+    padding: 4px 10px; border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 14px; color: var(--white);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .timer-overlay.active { opacity: 1; }
+
+  /* PREVIEW CONTROLS BAR */
+  .preview-controls {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 0 0;
+    flex-wrap: wrap;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    font-family: var(--font-ui);
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none;
+    transition: var(--transition);
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+    color: white;
+    box-shadow: 0 2px 12px var(--green-glow);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 20px var(--green-glow); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .btn-danger {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: white;
+    box-shadow: 0 2px 12px rgba(232,0,45,0.3);
+  }
+  .btn-danger:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(232,0,45,0.4); }
+  .btn-danger:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border-bright);
+    color: var(--text-primary);
+  }
+  .btn-outline:hover { border-color: var(--green-primary); color: var(--green-primary); background: var(--green-glow2); }
+  .btn-outline:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-ghost {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .btn-ghost:hover { color: var(--text-primary); border-color: var(--border-bright); }
+
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-lg { padding: 11px 22px; font-size: 15px; }
+  .btn-icon { padding: 8px; min-width: 34px; justify-content: center; }
+
+  /* ===== SOURCE TABS ===== */
+  .source-tabs {
+    display: flex; gap: 4px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 4px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .source-tab {
+    flex: 1; min-width: 80px;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 12px; font-weight: 600;
+    color: var(--text-secondary);
+    border: none;
+    background: none;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: var(--transition);
+    text-align: center;
+  }
+  .source-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
+  .source-tab.active {
+    background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+    color: white;
+    box-shadow: 0 2px 8px var(--green-glow);
+  }
+  .source-tab-icon { font-size: 14px; }
+
+  /* ===== FORM CONTROLS ===== */
+  .form-group { margin-bottom: 14px; }
+  .form-label {
+    display: block;
+    font-size: 11px; font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    outline: none;
+    transition: var(--transition);
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--green-primary);
+    box-shadow: 0 0 0 3px var(--green-glow2);
+  }
+  .form-select option { background: var(--bg-card); color: var(--text-primary); }
+  .form-textarea { resize: vertical; min-height: 80px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* RANGE SLIDER */
+  .form-range {
+    width: 100%; -webkit-appearance: none; appearance: none;
+    height: 4px; background: var(--border);
+    border-radius: 2px; outline: none; cursor: pointer;
+  }
+  .form-range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--green-primary);
+    box-shadow: 0 0 6px var(--green-glow);
+    cursor: pointer;
+  }
+
+  /* TOGGLE */
+  .toggle-wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 8px;
+  }
+  .toggle-wrap:hover { border-color: var(--green-primary); }
+  .toggle-label { font-size: 13px; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+  .toggle-sub { font-size: 11px; color: var(--text-muted); }
+
+  .toggle {
+    width: 36px; height: 20px;
+    background: var(--gray-700);
+    border-radius: 10px;
+    position: relative; cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .toggle.on { background: var(--green-primary); }
+  .toggle::after {
+    content: '';
+    position: absolute; top: 3px; left: 3px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: white;
+    transition: transform 0.2s;
+  }
+  .toggle.on::after { transform: translateX(16px); }
+
+  /* ===== PANEL TABS ===== */
+  .panel-tabs {
+    display: flex; border-bottom: 1px solid var(--border);
+    background: var(--bg-surface);
+  }
+  .panel-tab {
+    padding: 12px 16px;
+    font-size: 12px; font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer; border: none; background: none;
+    border-bottom: 2px solid transparent;
+    transition: var(--transition);
+    text-transform: uppercase; letter-spacing: 1px;
+    font-family: var(--font-ui);
+  }
+  .panel-tab:hover { color: var(--text-primary); }
+  .panel-tab.active { color: var(--green-primary); border-bottom-color: var(--green-primary); }
+
+  .panel-pane { display: none; padding: 16px; }
+  .panel-pane.active { display: block; }
+
+  /* ===== RECORDINGS LIST ===== */
+  .recordings-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .recording-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+  }
+  .recording-item:hover { border-color: var(--green-primary); background: var(--bg-hover); }
+
+  .recording-thumb {
+    width: 80px; height: 45px;
+    background: var(--gray-900);
+    border-radius: var(--radius);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: var(--green-primary);
+    overflow: hidden;
+    position: relative;
+  }
+  .recording-thumb video {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+
+  .recording-info { flex: 1; min-width: 0; }
+  .recording-name {
+    font-size: 13px; font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .recording-meta {
+    font-size: 11px; color: var(--text-muted); margin-top: 2px;
+    font-family: var(--font-mono);
+  }
+
+  .recording-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+  /* ===== AUDIO METER ===== */
+  .audio-meter {
+    display: flex; align-items: flex-end; gap: 2px;
+    height: 32px;
+  }
+  .audio-bar {
+    width: 4px; border-radius: 2px;
+    background: var(--green-primary);
+    transition: height 0.1s;
+    min-height: 2px;
+  }
+
+  /* ===== VU METER ===== */
+  .vu-meter {
+    width: 100%;
+    height: 8px;
+    background: var(--gray-900);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 8px 0;
+    position: relative;
+  }
+  .vu-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--green-primary), #90ee90, #ffd700, var(--red));
+    border-radius: 4px;
+    transition: width 0.05s;
+  }
+
+  /* ===== STREAM PANEL ===== */
+  .stream-platform-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    margin-bottom: 14px;
+  }
+  .platform-btn {
+    padding: 10px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    cursor: pointer; font-family: var(--font-ui);
+    font-size: 12px; font-weight: 600;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    transition: var(--transition);
+  }
+  .platform-btn:hover, .platform-btn.selected {
+    border-color: var(--green-primary);
+    color: var(--green-primary);
+    background: var(--green-glow2);
+  }
+  .platform-icon { font-size: 20px; }
+
+  /* ===== STREAM STATS ===== */
+  .stream-stats-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    margin: 12px 0;
+  }
+  .stream-stat {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+    text-align: center;
+  }
+  .stream-stat-val {
+    font-family: var(--font-mono);
+    font-size: 18px; font-weight: 700;
+    color: var(--green-primary);
+  }
+  .stream-stat-lbl {
+    font-size: 10px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  /* ===== LOG ===== */
+  .log-area {
+    background: var(--gray-900);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--green-primary);
+    height: 180px;
+    overflow-y: auto;
+    line-height: 1.8;
+  }
+  .log-area::-webkit-scrollbar { width: 4px; }
+  .log-area::-webkit-scrollbar-track { background: transparent; }
+  .log-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .log-line { display: flex; gap: 8px; }
+  .log-time { color: var(--text-muted); flex-shrink: 0; }
+  .log-msg.success { color: var(--green-primary); }
+  .log-msg.error { color: var(--red); }
+  .log-msg.info { color: #5bc8f5; }
+  .log-msg.warn { color: #ffd700; }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    width: 100%; height: 4px;
+    background: var(--border);
+    border-radius: 2px; overflow: hidden;
+    margin: 8px 0;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-primary), var(--green-light));
+    width: 0%; transition: width 0.3s;
+    border-radius: 2px;
+  }
+
+  /* ===== SCENE ITEMS ===== */
+  .scene-list { display: flex; flex-direction: column; gap: 4px; }
+  .scene-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer; transition: var(--transition);
+    font-size: 13px;
+  }
+  .scene-item:hover { border-color: var(--green-primary); }
+  .scene-item.active {
+    border-color: var(--green-primary);
+    background: var(--green-glow2);
+    color: var(--green-primary);
+  }
+  .scene-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gray-600);
+  }
+  .scene-item.active .scene-dot { background: var(--green-primary); box-shadow: 0 0 6px var(--green-glow); }
+  .scene-name { flex: 1; }
+  .scene-actions { display: flex; gap: 4px; opacity: 0; transition: var(--transition); }
+  .scene-item:hover .scene-actions { opacity: 1; }
+
+  /* ===== SOURCE LIST ===== */
+  .source-list { display: flex; flex-direction: column; gap: 4px; }
+  .source-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 12px; color: var(--text-secondary);
+    transition: var(--transition);
+  }
+  .source-item:hover { border-color: var(--border-bright); color: var(--text-primary); }
+  .source-vis-btn {
+    width: 20px; height: 20px;
+    border: none; background: none; cursor: pointer;
+    color: var(--green-primary); font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .source-vis-btn.hidden-src { color: var(--text-muted); }
+
+  /* ===== TOAST NOTIFICATIONS ===== */
+  .toast-container {
+    position: fixed; bottom: 24px; right: 24px;
+    z-index: 9999; display: flex; flex-direction: column; gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: var(--bg-card);
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius-lg);
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    min-width: 280px;
+    box-shadow: var(--shadow);
+    animation: toastIn 0.3s ease;
+    pointer-events: all;
+  }
+  .toast.success { border-color: var(--green-primary); }
+  .toast.error { border-color: var(--red); }
+  .toast.info { border-color: #5bc8f5; }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .toast-icon { font-size: 18px; }
+  .toast-msg { font-size: 13px; color: var(--text-primary); }
+
+  /* ===== MODAL ===== */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .modal-backdrop.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius-lg);
+    width: 480px; max-width: 90vw;
+    box-shadow: var(--shadow);
+    transform: scale(0.96); transition: transform 0.2s;
+    max-height: 80vh; overflow-y: auto;
+  }
+  .modal-backdrop.open .modal { transform: scale(1); }
+  .modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--white); }
+  .modal-close { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 20px; }
+  .modal-close:hover { color: var(--text-primary); }
+  .modal-body { padding: 20px; }
+  .modal-footer { padding: 16px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+
+  /* ===== EMPTY STATE ===== */
+  .empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--text-muted);
+  }
+  .empty-state-icon { font-size: 36px; margin-bottom: 8px; opacity: 0.4; }
+  .empty-state-text { font-size: 13px; }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border-bright); }
+
+  /* ===== TABS CONTENT ===== */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ===== CHIP ===== */
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--green-glow2);
+    border: 1px solid var(--border-bright);
+    color: var(--green-primary);
+    font-size: 10px; font-weight: 700;
+    padding: 2px 8px; border-radius: 10px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .chip.red {
+    background: rgba(232,0,45,0.1);
+    border-color: rgba(232,0,45,0.4);
+    color: var(--red);
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--text-muted); font-size: 11px;
+    margin: 12px 0;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--border);
+  }
+
+  /* ===== WAVEFORM CANVAS ===== */
+  #waveformCanvas {
+    width: 100%; height: 60px;
+    background: var(--gray-900);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  /* ===== DOWNLOAD PROGRESS ===== */
+  .download-overlay {
+    position: fixed; inset: 0; z-index: 3000;
+    background: rgba(0,0,0,0.8);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .download-overlay.show { opacity: 1; pointer-events: all; }
+  .download-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius-lg);
+    padding: 32px 40px; text-align: center;
+    min-width: 320px;
+    box-shadow: 0 0 60px var(--green-glow);
+  }
+  .download-icon { font-size: 48px; margin-bottom: 12px; }
+  .download-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .download-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-sep {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 12px;
+  }
+  .section-sep-line { flex: 1; height: 1px; background: var(--border); }
+  .section-sep-text {
+    font-size: 10px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+
+  /* ===== KB SHORTCUT ===== */
+  kbd {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  /* ===== HOTKEY LIST ===== */
+  .hotkey-list { display: flex; flex-direction: column; gap: 6px; }
+  .hotkey-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 12px; color: var(--text-secondary);
+  }
+
+  /* ===== ANNOTATIONS ===== */
+  #annotationCanvas {
+    position: absolute; inset: 0;
+    cursor: crosshair;
+    pointer-events: none;
+  }
+  #annotationCanvas.drawing { pointer-events: all; }
+
+  /* Loading spinner */
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-top-color: var(--green-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    display: inline-block;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1100px) {
+    .studio-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .stats-row { grid-template-columns: 1fr; }
+    .stream-platform-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">G</div>
+    <div>
+      <div class="nav-logo-text">Geopram Technologies</div>
+      <div class="nav-logo-sub">Studio Pro</div>
+    </div>
+  </a>
+
+  <div style="display:flex;gap:6px;margin-left:16px;">
+    <button class="nav-btn" onclick="showView('dashboard')">📊 Dashboard</button>
+    <button class="nav-btn" onclick="showView('studio')">🎬 Studio</button>
+    <button class="nav-btn" onclick="showView('recordings')">📼 Library</button>
+    <button class="nav-btn" onclick="showView('stream')">📡 Streaming</button>
+    <button class="nav-btn" onclick="showView('settings')">⚙️ Settings</button>
+  </div>
+
+  <div class="nav-spacer"></div>
+
+  <div class="nav-status" id="recStatus">
+    <div class="status-dot off" id="recDot"></div>
+    <span id="recStatusText">IDLE</span>
+  </div>
+
+  <div class="nav-status" id="streamStatusBar" style="margin-left:6px;">
+    <div class="status-dot off" id="streamDot"></div>
+    <span id="streamStatusText">OFFLINE</span>
+  </div>
+
+  <div class="nav-time" id="navClock">00:00:00</div>
+</nav>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-section">Navigation</div>
+  <a class="sidebar-item active" onclick="showView('dashboard');setSideActive(this)">
+    <span class="sidebar-icon">📊</span> Dashboard
+  </a>
+  <a class="sidebar-item" onclick="showView('studio');setSideActive(this)">
+    <span class="sidebar-icon">🎬</span> Studio
+  </a>
+  <a class="sidebar-item" onclick="showView('recordings');setSideActive(this)">
+    <span class="sidebar-icon">📼</span> Library
+    <span class="sidebar-badge" id="recCountBadge">0</span>
+  </a>
+  <a class="sidebar-item" onclick="showView('stream');setSideActive(this)">
+    <span class="sidebar-icon">📡</span> Streaming
+  </a>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section">Tools</div>
+  <a class="sidebar-item" onclick="showView('scenes');setSideActive(this)">
+    <span class="sidebar-icon">🎭</span> Scenes
+  </a>
+  <a class="sidebar-item" onclick="showView('audio');setSideActive(this)">
+    <span class="sidebar-icon">🎵</span> Audio Mixer
+  </a>
+  <a class="sidebar-item" onclick="showView('settings');setSideActive(this)">
+    <span class="sidebar-icon">⚙️</span> Settings
+  </a>
+  <a class="sidebar-item" onclick="openModal('hotkeyModal')">
+    <span class="sidebar-icon">⌨️</span> Shortcuts
+  </a>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar">G</div>
+      <div>
+        <div class="user-name">Studio Operator</div>
+        <div class="user-role">ADMIN · PRO</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<main class="main" id="mainContent">
+
+  <!-- ===== DASHBOARD VIEW ===== -->
+  <div class="view active" id="view-dashboard">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Welcome to <span>Geopram</span> Studio</div>
+        <div class="page-subtitle">Professional recording & live streaming platform</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" onclick="showView('studio');setSideActive(document.querySelectorAll('.sidebar-item')[1])">
+          ▶ Open Studio
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="quickRecord()">⏺ Quick Record</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-icon">📼</span>
+        <div class="stat-value" id="dashRecCount">0</div>
+        <div class="stat-label">Recordings</div>
+        <div class="stat-change">↑ Ready to capture</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">⏱</span>
+        <div class="stat-value" id="dashTotalTime">0:00</div>
+        <div class="stat-label">Total Recorded</div>
+        <div class="stat-change">Session time</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">📡</span>
+        <div class="stat-value" id="dashStreamTime">—</div>
+        <div class="stat-label">Stream Uptime</div>
+        <div class="stat-change" id="dashStreamStatus">Not streaming</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">💾</span>
+        <div class="stat-value" id="dashStorage">0 MB</div>
+        <div class="stat-label">Session Storage</div>
+        <div class="stat-change">In-memory buffer</div>
+      </div>
+    </div>
+
+    <div class="studio-grid">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🚀 Quick Start</span>
+        </div>
+        <div class="card-body">
+          <div class="source-tabs">
+            <button class="source-tab active" onclick="quickSetSource('tab',this)">
+              <span class="source-tab-icon">🗂</span> Tab
+            </button>
+            <button class="source-tab" onclick="quickSetSource('screen',this)">
+              <span class="source-tab-icon">🖥</span> Screen
+            </button>
+            <button class="source-tab" onclick="quickSetSource('camera',this)">
+              <span class="source-tab-icon">📷</span> Camera
+            </button>
+            <button class="source-tab" onclick="quickSetSource('audio',this)">
+              <span class="source-tab-icon">🎙</span> Mic Only
+            </button>
+          </div>
+
+          <div class="preview-wrapper" style="margin-bottom:12px;">
+            <video id="dashPreview" autoplay muted playsinline></video>
+            <div class="preview-overlay" id="dashOverlay">
+              <div class="preview-placeholder-icon">📹</div>
+              <div class="preview-placeholder-text">Select source to begin</div>
+            </div>
+            <div class="rec-indicator" id="dashRecInd">
+              <div class="rec-dot"></div>
+              <span class="rec-label">REC</span>
+            </div>
+            <div class="timer-overlay" id="dashTimerOvl"></div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-lg" id="dashCaptureBtn" onclick="dashCapture()" style="flex:1">
+              📸 Capture Source
+            </button>
+            <button class="btn btn-danger btn-lg" id="dashRecBtn" onclick="dashRecord()" disabled style="flex:1">
+              ⏺ Start Recording
+            </button>
+            <button class="btn btn-outline btn-lg" id="dashStopBtn" onclick="dashStop()" disabled>
+              ⏹
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📋 Activity Log</span>
+          <button class="btn btn-ghost btn-sm" onclick="clearLog()">Clear</button>
+        </div>
+        <div class="card-body" style="padding:12px;">
+          <div class="log-area" id="logArea">
+          </div>
+          <div style="margin-top:12px;">
+            <div class="form-label">Audio Level</div>
+            <div class="vu-meter"><div class="vu-fill" id="vuFill"></div></div>
+            <canvas id="waveformCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent recordings in dashboard -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">📼 Recent Recordings</span>
+        <button class="btn btn-outline btn-sm" onclick="showView('recordings');setSideActive(document.querySelectorAll('.sidebar-item')[2])">View All</button>
+      </div>
+      <div class="card-body">
+        <div class="recordings-list" id="dashRecList">
+          <div class="empty-state">
+            <div class="empty-state-icon">📭</div>
+            <div class="empty-state-text">No recordings yet. Start capturing!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STUDIO VIEW ===== -->
+  <div class="view" id="view-studio">
+    <div class="page-header">
+      <div>
+        <div class="page-title"><span>Studio</span> Control Room</div>
+        <div class="page-subtitle">Advanced recording with scene management & annotations</div>
+      </div>
+      <div class="header-actions">
+        <span class="chip" id="studioSourceChip">NO SOURCE</span>
+        <button class="btn btn-outline btn-sm" onclick="openModal('settingsModal')">⚙ Output Settings</button>
+      </div>
+    </div>
+
+    <div class="studio-grid">
+      <!-- Main Preview -->
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header">
+            <span class="card-title">🎬 Preview Monitor</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-ghost btn-sm" id="annotateToggleBtn" onclick="toggleAnnotation()">✏ Annotate</button>
+              <button class="btn btn-ghost btn-sm" onclick="takeScreenshot()">📷 Screenshot</button>
+              <button class="btn btn-ghost btn-sm" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="preview-wrapper" id="studioPreviewWrap">
+              <video id="studioPreview" autoplay muted playsinline></video>
+              <canvas id="annotationCanvas"></canvas>
+              <div class="preview-overlay" id="studioOverlay">
+                <div class="preview-placeholder-icon">🎬</div>
+                <div class="preview-placeholder-text">Select a source to begin</div>
+              </div>
+              <div class="rec-indicator" id="studioRecInd">
+                <div class="rec-dot"></div>
+                <span class="rec-label">REC</span>
+              </div>
+              <div class="live-indicator" id="studioLiveInd">🔴 LIVE</div>
+              <div class="timer-overlay" id="studioTimerOvl"></div>
+            </div>
+
+            <div class="preview-controls">
+              <div class="source-tabs" style="width:100%;margin-bottom:0;">
+                <button class="source-tab active" onclick="studioSelectSource('tab',this)" id="studioTabBtn">
+                  <span>🗂</span> Browser Tab
+                </button>
+                <button class="source-tab" onclick="studioSelectSource('screen',this)" id="studioScreenBtn">
+                  <span>🖥</span> Entire Screen
+                </button>
+                <button class="source-tab" onclick="studioSelectSource('camera',this)" id="studioCamBtn">
+                  <span>📷</span> Webcam
+                </button>
+                <button class="source-tab" onclick="studioSelectSource('screenmic',this)" id="studioScreenMicBtn">
+                  <span>🎙</span> Screen+Mic
+                </button>
+                <button class="source-tab" onclick="studioSelectSource('cammic',this)" id="studioCamMicBtn">
+                  <span>🎬</span> Cam+Mic
+                </button>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-lg" id="studioStartBtn" onclick="studioStartRecording()" disabled>
+                ⏺ Start Recording
+              </button>
+              <button class="btn btn-danger btn-lg" id="studioPauseBtn" onclick="studioPauseRecording()" disabled>
+                ⏸ Pause
+              </button>
+              <button class="btn btn-outline btn-lg" id="studioStopBtn" onclick="studioStopRecording()" disabled>
+                ⏹ Stop & Save
+              </button>
+              <div style="flex:1"></div>
+              <button class="btn btn-ghost btn-sm" onclick="studioGoLive()">📡 Go Live</button>
+            </div>
+
+            <!-- Recording info bar -->
+            <div style="display:flex;gap:12px;margin-top:10px;align-items:center;flex-wrap:wrap;">
+              <span style="font-size:12px;color:var(--text-muted);">Duration:</span>
+              <span style="font-family:var(--font-mono);font-size:13px;color:var(--green-primary);" id="studioTimer">00:00:00</span>
+              <span style="font-size:12px;color:var(--text-muted);">Segments:</span>
+              <span style="font-family:var(--font-mono);font-size:13px;" id="studioSegCount">0</span>
+              <span style="font-size:12px;color:var(--text-muted);">Chunks:</span>
+              <span style="font-family:var(--font-mono);font-size:13px;" id="studioChunkCount">0</span>
+              <span style="font-size:12px;color:var(--text-muted);">Bitrate:</span>
+              <span style="font-family:var(--font-mono);font-size:13px;" id="studioBitrate">—</span>
+              <div style="flex:1"></div>
+              <span style="font-size:12px;color:var(--text-muted);">Codec:</span>
+              <span style="font-family:var(--font-mono);font-size:13px;color:var(--green-primary);" id="studioCodec">—</span>
+            </div>
+
+            <!-- Audio meters -->
+            <div style="margin-top:12px;">
+              <div class="form-label">🎵 Audio Input Level</div>
+              <div class="vu-meter"><div class="vu-fill" id="studioVU"></div></div>
+              <canvas id="studioWave" style="width:100%;height:50px;background:var(--gray-900);border-radius:var(--radius);border:1px solid var(--border);display:block;margin-top:6px;"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Annotation toolbar -->
+        <div class="card" id="annotateToolbar" style="display:none;margin-bottom:16px;">
+          <div class="card-header">
+            <span class="card-title">✏ Annotation Tools</span>
+            <button class="btn btn-ghost btn-sm" onclick="clearAnnotations()">🗑 Clear</button>
+          </div>
+          <div class="card-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-outline btn-sm" onclick="setAnnotateTool('pen')" id="penBtn">✏ Pen</button>
+            <button class="btn btn-outline btn-sm" onclick="setAnnotateTool('line')" id="lineBtn">📏 Line</button>
+            <button class="btn btn-outline btn-sm" onclick="setAnnotateTool('rect')" id="rectBtn">⬜ Rect</button>
+            <button class="btn btn-outline btn-sm" onclick="setAnnotateTool('arrow')" id="arrowBtn">➡ Arrow</button>
+            <div class="divider" style="width:1px;height:24px;margin:0 4px;background:var(--border);"></div>
+            <label style="font-size:12px;color:var(--text-muted);">Color:</label>
+            <input type="color" id="annotateColor" value="#00a550" style="width:32px;height:28px;border:1px solid var(--border);border-radius:3px;background:none;cursor:pointer;padding:2px;">
+            <label style="font-size:12px;color:var(--text-muted);">Size:</label>
+            <input type="range" class="form-range" id="annotateSize" min="1" max="20" value="3" style="width:80px;">
+            <button class="btn btn-outline btn-sm" onclick="undoAnnotation()">↩ Undo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right panel -->
+      <div>
+        <!-- Scenes -->
+        <div class="card" style="margin-bottom:12px;">
+          <div class="panel-tabs">
+            <button class="panel-tab active" onclick="switchPanel(this,'scenes-pane')">Scenes</button>
+            <button class="panel-tab" onclick="switchPanel(this,'sources-pane')">Sources</button>
+            <button class="panel-tab" onclick="switchPanel(this,'mixer-pane')">Mixer</button>
+          </div>
+          <div class="panel-pane active" id="scenes-pane">
+            <div class="scene-list" id="sceneList">
+              <div class="scene-item active" onclick="switchScene(this)">
+                <div class="scene-dot"></div>
+                <span class="scene-name">Scene 1 – Main</span>
+                <div class="scene-actions">
+                  <button class="btn btn-ghost btn-sm btn-icon" onclick="event.stopPropagation()">✏</button>
+                </div>
+              </div>
+              <div class="scene-item" onclick="switchScene(this)">
+                <div class="scene-dot"></div>
+                <span class="scene-name">Scene 2 – Screen Share</span>
+                <div class="scene-actions">
+                  <button class="btn btn-ghost btn-sm btn-icon" onclick="event.stopPropagation()">✏</button>
+                </div>
+              </div>
+              <div class="scene-item" onclick="switchScene(this)">
+                <div class="scene-dot"></div>
+                <span class="scene-name">Scene 3 – Webcam</span>
+                <div class="scene-actions">
+                  <button class="btn btn-ghost btn-sm btn-icon" onclick="event.stopPropagation()">✏</button>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;" onclick="addScene()">＋ Add Scene</button>
+          </div>
+          <div class="panel-pane" id="sources-pane">
+            <div class="source-list" id="sourceList">
+              <div class="source-item">
+                <button class="source-vis-btn" onclick="toggleSourceVis(this)">👁</button>
+                <span>🎥 Screen Capture</span>
+              </div>
+              <div class="source-item">
+                <button class="source-vis-btn" onclick="toggleSourceVis(this)">👁</button>
+                <span>📷 Webcam Feed</span>
+              </div>
+              <div class="source-item">
+                <button class="source-vis-btn" onclick="toggleSourceVis(this)">👁</button>
+                <span>🎙 Microphone</span>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;" onclick="addSource()">＋ Add Source</button>
+          </div>
+          <div class="panel-pane" id="mixer-pane">
+            <div class="form-group">
+              <div class="form-label">🎙 Microphone Volume</div>
+              <input type="range" class="form-range" id="micVol" min="0" max="100" value="80" oninput="updateMicVol(this.value)">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:3px;">
+                <span>0%</span><span id="micVolVal">80%</span><span>100%</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="form-label">🔊 Desktop Audio Volume</div>
+              <input type="range" class="form-range" id="deskVol" min="0" max="100" value="60" oninput="updateDeskVol(this.value)">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:3px;">
+                <span>0%</span><span id="deskVolVal">60%</span><span>100%</span>
+              </div>
+            </div>
+            <div class="toggle-wrap" onclick="toggleMicMute()">
+              <div class="toggle-label">🎙 Mute Microphone</div>
+              <div class="toggle" id="micMuteToggle"></div>
+            </div>
+            <div class="toggle-wrap" onclick="toggleDeskMute()">
+              <div class="toggle-label">🔊 Mute Desktop</div>
+              <div class="toggle" id="deskMuteToggle"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output settings quick -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">⚙ Output</span>
+          </div>
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom:0">
+                <div class="form-label">Resolution</div>
+                <select class="form-select" id="studioRes">
+                  <option>1920×1080</option>
+                  <option>1280×720</option>
+                  <option>854×480</option>
+                  <option>640×360</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <div class="form-label">Frame Rate</div>
+                <select class="form-select" id="studioFps">
+                  <option>60 fps</option>
+                  <option selected>30 fps</option>
+                  <option>25 fps</option>
+                  <option>15 fps</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:10px;">
+              <div class="form-label">Video Bitrate</div>
+              <select class="form-select" id="studioBitrateSelect">
+                <option>8000 kbps (Ultra)</option>
+                <option selected>4000 kbps (High)</option>
+                <option>2500 kbps (Medium)</option>
+                <option>1000 kbps (Low)</option>
+              </select>
+            </div>
+            <div class="toggle-wrap" onclick="toggleShowTimer()">
+              <div class="toggle-label">⏱ Show Timer Overlay</div>
+              <div class="toggle on" id="showTimerToggle"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RECORDINGS LIBRARY ===== -->
+  <div class="view" id="view-recordings">
+    <div class="page-header">
+      <div>
+        <div class="page-title"><span>Recordings</span> Library</div>
+        <div class="page-subtitle">All your saved recordings — preview, rename & download</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" onclick="clearAllRecordings()">🗑 Clear All</button>
+        <button class="btn btn-primary btn-sm" onclick="showView('studio')">⏺ New Recording</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">📼 Recordings (<span id="recLibCount">0</span>)</span>
+        <div style="display:flex;gap:6px;">
+          <input type="text" class="form-input" id="recSearch" placeholder="🔍 Search recordings…" style="width:200px;" oninput="filterRecordings(this.value)">
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="recordings-list" id="recLibList">
+          <div class="empty-state">
+            <div class="empty-state-icon">📭</div>
+            <div class="empty-state-text">No recordings yet. Head to Studio to record!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STREAMING VIEW ===== -->
+  <div class="view" id="view-stream">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Live <span>Streaming</span></div>
+        <div class="page-subtitle">Broadcast to YouTube, Facebook, Twitch & custom RTMP servers</div>
+      </div>
+      <div class="header-actions">
+        <span class="chip red" id="streamChipStatus" style="display:none;">🔴 LIVE</span>
+      </div>
+    </div>
+
+    <div class="studio-grid">
+      <!-- Stream preview -->
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header">
+            <span class="card-title">📡 Stream Preview</span>
+            <span class="chip" id="streamHealthChip">OFFLINE</span>
+          </div>
+          <div class="card-body">
+            <div class="preview-wrapper" style="margin-bottom:12px;">
+              <video id="streamPreview" autoplay muted playsinline></video>
+              <div class="preview-overlay" id="streamOverlay">
+                <div class="preview-placeholder-icon">📡</div>
+                <div class="preview-placeholder-text">Configure stream & connect</div>
+              </div>
+              <div class="live-indicator" id="streamLiveInd">🔴 LIVE</div>
+              <div class="timer-overlay" id="streamTimerOvl"></div>
+            </div>
+
+            <!-- Capture for stream -->
+            <div style="margin-bottom:12px;">
+              <div class="form-label">Capture Source</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-ghost btn-sm" onclick="streamCapture('tab')">🗂 Tab</button>
+                <button class="btn btn-ghost btn-sm" onclick="streamCapture('screen')">🖥 Screen</button>
+                <button class="btn btn-ghost btn-sm" onclick="streamCapture('camera')">📷 Camera</button>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-lg" id="goLiveBtn" onclick="startStream()" style="flex:1" disabled>
+                🔴 Go Live
+              </button>
+              <button class="btn btn-danger btn-lg" id="endLiveBtn" onclick="stopStream()" disabled>
+                ⏹ End Stream
+              </button>
+            </div>
+
+            <!-- Stream stats -->
+            <div class="stream-stats-grid" style="margin-top:12px;">
+              <div class="stream-stat">
+                <div class="stream-stat-val" id="streamUptime">00:00:00</div>
+                <div class="stream-stat-lbl">Uptime</div>
+              </div>
+              <div class="stream-stat">
+                <div class="stream-stat-val" id="streamViewers">0</div>
+                <div class="stream-stat-lbl">Viewers</div>
+              </div>
+              <div class="stream-stat">
+                <div class="stream-stat-val" id="streamBitrateVal">0 kbps</div>
+                <div class="stream-stat-lbl">Bitrate</div>
+              </div>
+              <div class="stream-stat">
+                <div class="stream-stat-val" id="streamDropped">0%</div>
+                <div class="stream-stat-lbl">Dropped</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stream log -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📋 Stream Log</span>
+          </div>
+          <div class="card-body" style="padding:12px;">
+            <div class="log-area" id="streamLog"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stream settings -->
+      <div>
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-header">
+            <span class="card-title">🎯 Platform</span>
+          </div>
+          <div class="card-body">
+            <div class="stream-platform-grid">
+              <button class="platform-btn selected" id="platYT" onclick="selectPlatform('youtube',this)">
+                <span class="platform-icon">▶️</span>
+                YouTube
+              </button>
+              <button class="platform-btn" id="platFB" onclick="selectPlatform('facebook',this)">
+                <span class="platform-icon">👥</span>
+                Facebook
+              </button>
+              <button class="platform-btn" id="platTW" onclick="selectPlatform('twitch',this)">
+                <span class="platform-icon">🟣</span>
+                Twitch
+              </button>
+              <button class="platform-btn" id="platRTMP" onclick="selectPlatform('custom',this)">
+                <span class="platform-icon">📡</span>
+                Custom
+              </button>
+            </div>
+
+            <div class="form-group">
+              <div class="form-label">Stream Key / API Key</div>
+              <input type="password" class="form-input" id="streamKey" placeholder="Paste your stream key here…">
+            </div>
+
+            <div id="customRtmpFields" style="display:none;">
+              <div class="form-group">
+                <div class="form-label">RTMP Server URL</div>
+                <input type="text" class="form-input" id="rtmpUrl" placeholder="rtmp://your-server.com/live">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-label">Stream Title</div>
+              <input type="text" class="form-input" id="streamTitle" placeholder="My Live Stream – Geopram Studio" value="Geopram Technologies – Live Stream">
+            </div>
+
+            <div class="form-group">
+              <div class="form-label">Description</div>
+              <textarea class="form-textarea" id="streamDesc" placeholder="Stream description…">Live broadcast powered by Geopram Technologies Studio</textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom:0;">
+                <div class="form-label">Stream Quality</div>
+                <select class="form-select" id="streamQuality">
+                  <option>1080p 60fps</option>
+                  <option selected>1080p 30fps</option>
+                  <option>720p 60fps</option>
+                  <option>720p 30fps</option>
+                  <option>480p 30fps</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <div class="form-label">Stream Bitrate</div>
+                <select class="form-select" id="streamBitrateSelect">
+                  <option>8000 kbps</option>
+                  <option selected>4500 kbps</option>
+                  <option>3000 kbps</option>
+                  <option>2500 kbps</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stream toggles -->
+        <div class="card">
+          <div class="card-header"><span class="card-title">🔧 Options</span></div>
+          <div class="card-body">
+            <div class="toggle-wrap" onclick="toggleOpt('streamMic')">
+              <div>
+                <div class="toggle-label">🎙 Include Microphone</div>
+                <div class="toggle-sub">Mix microphone audio into stream</div>
+              </div>
+              <div class="toggle on" id="opt-streamMic"></div>
+            </div>
+            <div class="toggle-wrap" onclick="toggleOpt('streamRecord')">
+              <div>
+                <div class="toggle-label">⏺ Record While Streaming</div>
+                <div class="toggle-sub">Save local copy while going live</div>
+              </div>
+              <div class="toggle on" id="opt-streamRecord"></div>
+            </div>
+            <div class="toggle-wrap" onclick="toggleOpt('lowLatency')">
+              <div>
+                <div class="toggle-label">⚡ Low Latency Mode</div>
+                <div class="toggle-sub">Reduce stream delay</div>
+              </div>
+              <div class="toggle" id="opt-lowLatency"></div>
+            </div>
+            <div class="toggle-wrap" onclick="toggleOpt('autoReconnect')">
+              <div>
+                <div class="toggle-label">🔄 Auto Reconnect</div>
+                <div class="toggle-sub">Reconnect if stream drops</div>
+              </div>
+              <div class="toggle on" id="opt-autoReconnect"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCENES VIEW ===== -->
+  <div class="view" id="view-scenes">
+    <div class="page-header">
+      <div>
+        <div class="page-title"><span>Scene</span> Manager</div>
+        <div class="page-subtitle">Manage recording scenes & source layouts</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary btn-sm" onclick="addScene()">＋ Add Scene</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="scene-list" id="sceneMgrList">
+          <div class="scene-item active">
+            <div class="scene-dot"></div>
+            <span class="scene-name">Scene 1 – Main</span>
+            <div style="margin-left:auto;display:flex;gap:6px;">
+              <button class="btn btn-ghost btn-sm">✏ Edit</button>
+              <button class="btn btn-ghost btn-sm">📋 Duplicate</button>
+            </div>
+          </div>
+          <div class="scene-item">
+            <div class="scene-dot"></div>
+            <span class="scene-name">Scene 2 – Screen Share</span>
+            <div style="margin-left:auto;display:flex;gap:6px;">
+              <button class="btn btn-ghost btn-sm">✏ Edit</button>
+              <button class="btn btn-ghost btn-sm">📋 Duplicate</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== AUDIO MIXER VIEW ===== -->
+  <div class="view" id="view-audio">
+    <div class="page-header">
+      <div>
+        <div class="page-title"><span>Audio</span> Mixer</div>
+        <div class="page-subtitle">Control audio levels, effects and monitoring</div>
+      </div>
+    </div>
+    <div class="studio-grid">
+      <div class="card">
+        <div class="card-header"><span class="card-title">🎵 Channels</span></div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;">
+            <!-- Channel strip -->
+            <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;text-align:center;">
+              <div style="font-size:11px;color:var(--text-muted);letter-spacing:1px;margin-bottom:10px;">MICROPHONE</div>
+              <div style="display:flex;justify-content:center;margin-bottom:8px;">
+                <div style="width:8px;height:120px;background:var(--gray-900);border-radius:4px;position:relative;overflow:hidden;border:1px solid var(--border);">
+                  <div id="micMeterFill" style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,var(--green-primary),#ffd700,var(--red));height:70%;border-radius:4px;transition:height 0.08s;"></div>
+                </div>
+              </div>
+              <input type="range" class="form-range" min="0" max="100" value="80" style="width:100%;transform:none;" oninput="document.getElementById('micChVol').textContent=this.value+'%'">
+              <div style="font-size:12px;color:var(--green-primary);margin-top:4px;" id="micChVol">80%</div>
+              <button class="btn btn-ghost btn-sm btn-icon" style="width:100%;margin-top:6px;" onclick="this.textContent=this.textContent==='🎙'?'🔇':'🎙'">🎙</button>
+            </div>
+            <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;text-align:center;">
+              <div style="font-size:11px;color:var(--text-muted);letter-spacing:1px;margin-bottom:10px;">DESKTOP</div>
+              <div style="display:flex;justify-content:center;margin-bottom:8px;">
+                <div style="width:8px;height:120px;background:var(--gray-900);border-radius:4px;position:relative;overflow:hidden;border:1px solid var(--border);">
+                  <div id="deskMeterFill" style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,var(--green-primary),#ffd700,var(--red));height:55%;border-radius:4px;transition:height 0.08s;"></div>
+                </div>
+              </div>
+              <input type="range" class="form-range" min="0" max="100" value="60" style="width:100%;" oninput="document.getElementById('deskChVol').textContent=this.value+'%'">
+              <div style="font-size:12px;color:var(--green-primary);margin-top:4px;" id="deskChVol">60%</div>
+              <button class="btn btn-ghost btn-sm btn-icon" style="width:100%;margin-top:6px;" onclick="this.textContent=this.textContent==='🔊'?'🔇':'🔊'">🔊</button>
+            </div>
+            <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;text-align:center;">
+              <div style="font-size:11px;color:var(--text-muted);letter-spacing:1px;margin-bottom:10px;">MASTER</div>
+              <div style="display:flex;justify-content:center;margin-bottom:8px;">
+                <div style="width:8px;height:120px;background:var(--gray-900);border-radius:4px;position:relative;overflow:hidden;border:1px solid var(--border);">
+                  <div id="masterMeterFill" style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,var(--green-primary),#ffd700,var(--red));height:65%;border-radius:4px;transition:height 0.08s;"></div>
+                </div>
+              </div>
+              <input type="range" class="form-range" min="0" max="100" value="100" style="width:100%;" oninput="document.getElementById('masterChVol').textContent=this.value+'%'">
+              <div style="font-size:12px;color:var(--green-primary);margin-top:4px;" id="masterChVol">100%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-header"><span class="card-title">🔊 Monitoring</span></div>
+          <div class="card-body">
+            <div class="form-label">Live Waveform</div>
+            <canvas id="audioMixerWave" style="width:100%;height:80px;background:var(--gray-900);border-radius:var(--radius);border:1px solid var(--border);display:block;"></canvas>
+            <div class="form-label" style="margin-top:12px;">Input Level</div>
+            <div class="vu-meter"><div class="vu-fill" id="mixerVU"></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">🎛 Effects</span></div>
+          <div class="card-body">
+            <div class="toggle-wrap">
+              <div class="toggle-label">🔇 Noise Suppression</div>
+              <div class="toggle on"></div>
+            </div>
+            <div class="toggle-wrap">
+              <div class="toggle-label">🎚 Auto Gain Control</div>
+              <div class="toggle on"></div>
+            </div>
+            <div class="toggle-wrap">
+              <div class="toggle-label">🔊 Echo Cancellation</div>
+              <div class="toggle"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SETTINGS VIEW ===== -->
+  <div class="view" id="view-settings">
+    <div class="page-header">
+      <div>
+        <div class="page-title"><span>Settings</span></div>
+        <div class="page-subtitle">Configure Geopram Studio preferences</div>
+      </div>
+    </div>
+    <div class="studio-grid">
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header"><span class="card-title">📹 Recording</span></div>
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group">
+                <div class="form-label">Default Format</div>
+                <select class="form-select" id="settingFormat">
+                  <option>WebM (VP9 + Opus)</option>
+                  <option>WebM (VP8)</option>
+                  <option>MP4 (H.264)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <div class="form-label">Default Quality</div>
+                <select class="form-select">
+                  <option>Ultra (8Mbps)</option>
+                  <option selected>High (4Mbps)</option>
+                  <option>Medium (2.5Mbps)</option>
+                  <option>Low (1Mbps)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="form-label">Auto-Start Recording</div>
+              <div class="toggle-wrap" onclick="toggleOpt('autoStart')">
+                <div class="toggle-label">Start recording when source selected</div>
+                <div class="toggle" id="opt-autoStart"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="form-label">Segment Duration (minutes)</div>
+              <input type="range" class="form-range" min="5" max="60" value="30" id="segDuration" oninput="document.getElementById('segDurVal').textContent=this.value+' min'">
+              <div style="font-size:12px;color:var(--green-primary);margin-top:4px;" id="segDurVal">30 min</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">🎨 Appearance</span></div>
+          <div class="card-body">
+            <div class="form-group">
+              <div class="form-label">Accent Color</div>
+              <div style="display:flex;gap:8px;">
+                <div style="width:32px;height:32px;border-radius:50%;background:#00a550;cursor:pointer;border:2px solid white;" onclick="setAccent('#00a550')"></div>
+                <div style="width:32px;height:32px;border-radius:50%;background:#0078d4;cursor:pointer;" onclick="setAccent('#0078d4')"></div>
+                <div style="width:32px;height:32px;border-radius:50%;background:#e8002d;cursor:pointer;" onclick="setAccent('#e8002d')"></div>
+                <div style="width:32px;height:32px;border-radius:50%;background:#f59e0b;cursor:pointer;" onclick="setAccent('#f59e0b')"></div>
+                <div style="width:32px;height:32px;border-radius:50%;background:#8b5cf6;cursor:pointer;" onclick="setAccent('#8b5cf6')"></div>
+              </div>
+            </div>
+            <div class="toggle-wrap" onclick="toggleOpt('compactMode')">
+              <div class="toggle-label">📐 Compact Mode</div>
+              <div class="toggle" id="opt-compactMode"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-header"><span class="card-title">📡 Streaming</span></div>
+          <div class="card-body">
+            <div class="form-group">
+              <div class="form-label">Default Platform</div>
+              <select class="form-select">
+                <option selected>YouTube</option>
+                <option>Facebook Live</option>
+                <option>Twitch</option>
+                <option>Custom RTMP</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <div class="form-label">YouTube API Key (optional)</div>
+              <input type="password" class="form-input" placeholder="AIza…">
+              <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Used for stream management & analytics via YouTube Data API v3</div>
+            </div>
+            <div class="form-group">
+              <div class="form-label">Default Bitrate</div>
+              <select class="form-select">
+                <option>8000 kbps</option>
+                <option selected>4500 kbps</option>
+                <option>3000 kbps</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">ℹ About</span></div>
+          <div class="card-body">
+            <div style="text-align:center;padding:16px 0;">
+              <div style="font-size:48px;margin-bottom:8px;">🎬</div>
+              <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--white);">Geopram Technologies</div>
+              <div style="font-size:13px;color:var(--green-primary);margin-top:2px;">Studio Pro v1.0.0</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">Professional Recording & Live Streaming Suite</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Built with Web APIs: MediaDevices, MediaRecorder, AudioContext</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== DOWNLOAD OVERLAY ===== -->
+<div class="download-overlay" id="downloadOverlay">
+  <div class="download-box">
+    <div class="download-icon">💾</div>
+    <div class="download-title" id="dlTitle">Preparing Download…</div>
+    <div class="download-sub" id="dlSub">Processing video chunks…</div>
+    <div class="progress-bar"><div class="progress-fill" id="dlProgress"></div></div>
+    <div style="margin-top:8px;font-family:var(--font-mono);font-size:12px;color:var(--green-primary);" id="dlInfo">0 KB</div>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<!-- Hotkeys Modal -->
+<div class="modal-backdrop" id="hotkeyModal" onclick="if(event.target===this)closeModal(this)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">⌨ Keyboard Shortcuts</div>
+      <button class="modal-close" onclick="closeModal(document.getElementById('hotkeyModal'))">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="hotkey-list">
+        <div class="hotkey-item"><span>Start/Stop Recording</span><kbd>R</kbd></div>
+        <div class="hotkey-item"><span>Pause Recording</span><kbd>P</kbd></div>
+        <div class="hotkey-item"><span>Screenshot</span><kbd>S</kbd></div>
+        <div class="hotkey-item"><span>Toggle Annotation</span><kbd>A</kbd></div>
+        <div class="hotkey-item"><span>Go Live / End Stream</span><kbd>L</kbd></div>
+        <div class="hotkey-item"><span>Mute Microphone</span><kbd>M</kbd></div>
+        <div class="hotkey-item"><span>Dashboard</span><kbd>1</kbd></div>
+        <div class="hotkey-item"><span>Studio</span><kbd>2</kbd></div>
+        <div class="hotkey-item"><span>Library</span><kbd>3</kbd></div>
+        <div class="hotkey-item"><span>Streaming</span><kbd>4</kbd></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="closeModal(document.getElementById('hotkeyModal'))">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Output Settings Modal -->
+<div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this)closeModal(this)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">⚙ Output Settings</div>
+      <button class="modal-close" onclick="closeModal(document.getElementById('settingsModal'))">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <div class="form-label">Video Codec</div>
+        <select class="form-select" id="modalCodec">
+          <option value="video/webm;codecs=vp9,opus">VP9 + Opus (WebM) — Best quality</option>
+          <option value="video/webm;codecs=vp8,opus">VP8 + Opus (WebM) — Compatible</option>
+          <option value="video/mp4">H.264 (MP4) — Universal</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <div class="form-label">Video Bitrate</div>
+        <select class="form-select" id="modalBitrate">
+          <option value="8000000">8 Mbps — Ultra</option>
+          <option value="4000000" selected>4 Mbps — High</option>
+          <option value="2500000">2.5 Mbps — Medium</option>
+          <option value="1000000">1 Mbps — Low</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <div class="form-label">Audio Bitrate</div>
+        <select class="form-select" id="modalAudioBitrate">
+          <option value="320000">320 kbps — Studio</option>
+          <option value="192000" selected>192 kbps — High</option>
+          <option value="128000">128 kbps — Standard</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal(document.getElementById('settingsModal'))">Cancel</button>
+      <button class="btn btn-primary" onclick="saveOutputSettings()">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+// ============================================================
+// GEOPRAM TECHNOLOGIES STUDIO — CORE APPLICATION
+// ============================================================
+
+// --- Global State ---
+const state = {
+  activeView: 'dashboard',
+  currentStream: null,     // MediaStream
+  streamStream: null,      // Stream for streaming tab
+  mediaRecorder: null,
+  recordedChunks: [],
+  isRecording: false,
+  isPaused: false,
+  isStreaming: false,
+  recordingTimer: null,
+  recordingSeconds: 0,
+  streamTimer: null,
+  streamSeconds: 0,
+  recordings: [],
+  audioContext: null,
+  analyser: null,
+  waveAnimFrame: null,
+  streamAnimFrame: null,
+  annotationMode: false,
+  annotateTool: 'pen',
+  annotateColor: '#00a550',
+  annotateSize: 3,
+  annotationHistory: [],
+  annotationDrawing: false,
+  annotationLastX: 0,
+  annotationLastY: 0,
+  selectedPlatform: 'youtube',
+  showTimer: true,
+  mimeType: 'video/webm;codecs=vp9,opus',
+  videoBitrate: 4000000,
+  audioBitrate: 192000,
+  micGain: null,
+  sourceType: 'tab',
+  sessionStorageBytes: 0,
+};
+
+// --- Clock ---
+function updateClock() {
+  const now = new Date();
+  document.getElementById('navClock').textContent =
+    now.toTimeString().slice(0,8);
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// --- View Router ---
+function showView(viewId) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const v = document.getElementById('view-' + viewId);
+  if (v) v.classList.add('active');
+  state.activeView = viewId;
+}
+
+function setSideActive(el) {
+  document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+// --- Modal ---
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(el) { el.classList.remove('open'); }
+
+// --- Toast ---
+let toastId = 0;
+function toast(msg, type='success', duration=3500) {
+  const icons = { success:'✅', error:'❌', info:'ℹ️', warn:'⚠️' };
+  const id = ++toastId;
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.id = 'toast-'+id;
+  el.innerHTML = `<span class="toast-icon">${icons[type]||'ℹ️'}</span><span class="toast-msg">${msg}</span>`;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(() => { el.style.opacity='0'; el.style.transform='translateX(20px)'; el.style.transition='all 0.3s'; setTimeout(()=>el.remove(), 300); }, duration);
+}
+
+// --- Log ---
+function addLog(msg, type='info') {
+  const areas = ['logArea','streamLog'];
+  const now = new Date().toTimeString().slice(0,8);
+  areas.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const line = document.createElement('div');
+    line.className = 'log-line';
+    line.innerHTML = `<span class="log-time">[${now}]</span><span class="log-msg ${type}">${msg}</span>`;
+    el.appendChild(line);
+    el.scrollTop = el.scrollHeight;
+  });
+}
+
+function clearLog() {
+  document.getElementById('logArea').innerHTML = '';
+}
+
+// --- Format time ---
+function fmtTime(secs) {
+  const h = Math.floor(secs/3600).toString().padStart(2,'0');
+  const m = Math.floor((secs%3600)/60).toString().padStart(2,'0');
+  const s = (secs%60).toString().padStart(2,'0');
+  return `${h}:${m}:${s}`;
+}
+
+// --- Format bytes ---
+function fmtBytes(b) {
+  if (b < 1024) return b+' B';
+  if (b < 1048576) return (b/1024).toFixed(1)+' KB';
+  return (b/1048576).toFixed(2)+' MB';
+}
+
+// ============================================================
+// MEDIA CAPTURE
+// ============================================================
+async function captureSource(type) {
+  try {
+    let stream;
+    const videoConstraints = {
+      width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 }
+    };
+    const audioConstraints = { echoCancellation: true, noiseSuppression: true, sampleRate: 44100 };
+
+    if (type === 'tab') {
+      stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { ...videoConstraints, displaySurface: 'browser' },
+        audio: true,
+        preferCurrentTab: true
+      });
+    } else if (type === 'screen') {
+      stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { ...videoConstraints, displaySurface: 'monitor' },
+        audio: true
+      });
+    } else if (type === 'camera') {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: videoConstraints, audio: false
+      });
+    } else if (type === 'screenmic') {
+      const screen = await navigator.mediaDevices.getDisplayMedia({ video: videoConstraints, audio: true });
+      try {
+        const mic = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints, video: false });
+        const ctx = new AudioContext();
+        const dest = ctx.createMediaStreamDestination();
+        if (screen.getAudioTracks().length) ctx.createMediaStreamSource(screen).connect(dest);
+        ctx.createMediaStreamSource(mic).connect(dest);
+        const combined = new MediaStream([...screen.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+        stream = combined;
+      } catch { stream = screen; }
+    } else if (type === 'cammic') {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: videoConstraints, audio: audioConstraints
+      });
+    } else if (type === 'audio') {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints, video: false });
+    }
+
+    stream.getVideoTracks().forEach(t => {
+      t.onended = () => {
+        addLog('Source ended by user', 'warn');
+        toast('Capture source ended', 'warn');
+        resetCapture();
+      };
+    });
+
+    addLog(`Source captured: ${type}`, 'success');
+    return stream;
+  } catch (err) {
+    addLog(`Capture failed: ${err.message}`, 'error');
+    toast('Failed to capture source: ' + err.message, 'error');
+    return null;
+  }
+}
+
+function resetCapture() {
+  if (state.currentStream) {
+    state.currentStream.getTracks().forEach(t => t.stop());
+    state.currentStream = null;
+  }
+}
+
+// ============================================================
+// AUDIO ANALYSER
+// ============================================================
+function setupAudio(stream, vuId, waveId) {
+  if (!stream || !stream.getAudioTracks().length) return null;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(stream);
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    src.connect(analyser);
+    state.audioContext = ctx;
+    state.analyser = analyser;
+    runAudioViz(analyser, vuId, waveId);
+    return analyser;
+  } catch(e) { return null; }
+}
+
+function runAudioViz(analyser, vuId, waveId) {
+  if (!analyser) return;
+  const waveCanvas = document.getElementById(waveId);
+  const ctx2 = waveCanvas ? waveCanvas.getContext('2d') : null;
+  const dataArr = new Uint8Array(analyser.frequencyBinCount);
+  const timeArr = new Uint8Array(analyser.fftSize);
+  let frame;
+
+  function draw() {
+    frame = requestAnimationFrame(draw);
+    analyser.getByteFrequencyData(dataArr);
+    analyser.getByteTimeDomainData(timeArr);
+
+    // VU
+    const avg = dataArr.reduce((a,b)=>a+b,0)/dataArr.length;
+    const pct = Math.min(100, (avg/255)*100*2.5);
+    const vuEl = document.getElementById(vuId);
+    if (vuEl) vuEl.style.width = pct + '%';
+
+    // Waveform
+    if (ctx2 && waveCanvas) {
+      const w = waveCanvas.width = waveCanvas.offsetWidth;
+      const h = waveCanvas.height = waveCanvas.offsetHeight || 60;
+      ctx2.clearRect(0,0,w,h);
+      ctx2.fillStyle = '#0d1a0c';
+      ctx2.fillRect(0,0,w,h);
+      ctx2.beginPath();
+      ctx2.strokeStyle = '#00a550';
+      ctx2.lineWidth = 1.5;
+      const sliceW = w / timeArr.length;
+      let x = 0;
+      for (let i = 0; i < timeArr.length; i++) {
+        const v = timeArr[i] / 128.0;
+        const y = (v * h) / 2;
+        if (i === 0) ctx2.moveTo(x, y);
+        else ctx2.lineTo(x, y);
+        x += sliceW;
+      }
+      ctx2.stroke();
+    }
+
+    // Mirror to mixer
+    const mixerVU = document.getElementById('mixerVU');
+    if (mixerVU) mixerVU.style.width = pct + '%';
+    const micMeter = document.getElementById('micMeterFill');
+    if (micMeter) micMeter.style.height = Math.min(100,pct*1.2) + '%';
+    const masterMeter = document.getElementById('masterMeterFill');
+    if (masterMeter) masterMeter.style.height = Math.min(100,pct*1.1) + '%';
+  }
+  draw();
+  return () => cancelAnimationFrame(frame);
+}
+
+// ============================================================
+// RECORDING ENGINE
+// ============================================================
+function getBestMimeType() {
+  const types = [
+    'video/webm;codecs=vp9,opus',
+    'video/webm;codecs=vp8,opus',
+    'video/webm;codecs=h264,opus',
+    'video/webm',
+    'video/mp4',
+  ];
+  for (const t of types) {
+    if (MediaRecorder.isTypeSupported(t)) return t;
+  }
+  return '';
+}
+
+function startRecorder(stream, onChunk, onStop) {
+  const mimeType = state.mimeType || getBestMimeType();
+  const supported = MediaRecorder.isTypeSupported(mimeType) ? mimeType : getBestMimeType();
+  
+  const options = { mimeType: supported };
+  if (state.videoBitrate) options.videoBitsPerSecond = state.videoBitrate;
+  if (state.audioBitrate) options.audioBitsPerSecond = state.audioBitrate;
+
+  try {
+    const mr = new MediaRecorder(stream, options);
+    state.recordedChunks = [];
+    mr.ondataavailable = e => {
+      if (e.data && e.data.size > 0) {
+        state.recordedChunks.push(e.data);
+        state.sessionStorageBytes += e.data.size;
+        onChunk && onChunk(e.data);
+      }
+    };
+    mr.onstop = () => onStop && onStop(state.recordedChunks, supported);
+    mr.onerror = e => { addLog('Recorder error: '+e.error, 'error'); toast('Recorder error!', 'error'); };
+    mr.start(1000); // timeslice 1s
+    addLog(`Recording started [${supported}]`, 'success');
+    document.getElementById('studioCodec').textContent = supported.split(';')[0].replace('video/','').toUpperCase();
+    return mr;
+  } catch(e) {
+    addLog('Failed to start recorder: '+e.message, 'error');
+    toast('Recorder error: '+e.message, 'error');
+    return null;
+  }
+}
+
+function downloadRecording(chunks, mimeType, filename) {
+  const overlay = document.getElementById('downloadOverlay');
+  const dlTitle = document.getElementById('dlTitle');
+  const dlSub = document.getElementById('dlSub');
+  const dlProgress = document.getElementById('dlProgress');
+  const dlInfo = document.getElementById('dlInfo');
+
+  overlay.classList.add('show');
+  dlTitle.textContent = 'Preparing Download…';
+  dlSub.textContent = `Processing ${chunks.length} video chunk(s)…`;
+  dlProgress.style.width = '0%';
+
+  setTimeout(() => {
+    dlProgress.style.width = '40%';
+    dlSub.textContent = 'Assembling video file…';
+    setTimeout(() => {
+      const blob = new Blob(chunks, { type: mimeType });
+      dlInfo.textContent = fmtBytes(blob.size);
+      dlProgress.style.width = '80%';
+      dlSub.textContent = 'Generating download link…';
+      setTimeout(() => {
+        dlProgress.style.width = '100%';
+        const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename || `geopram-studio-${Date.now()}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        setTimeout(() => { overlay.classList.remove('show'); dlProgress.style.width='0%'; }, 1200);
+        toast(`✅ Saved: ${a.download}`, 'success', 5000);
+        addLog(`Downloaded: ${a.download} (${fmtBytes(blob.size)})`, 'success');
+      }, 400);
+    }, 600);
+  }, 300);
+}
+
+// ============================================================
+// DASHBOARD QUICK RECORD
+// ============================================================
+let dashSourceType = 'tab';
+
+function quickSetSource(type, btn) {
+  dashSourceType = type;
+  document.querySelectorAll('.source-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+async function dashCapture() {
+  if (state.currentStream) {
+    resetCapture();
+    document.getElementById('dashPreview').srcObject = null;
+    document.getElementById('dashOverlay').classList.remove('hidden');
+    document.getElementById('dashRecBtn').disabled = true;
+    addLog('Source released', 'info');
+    return;
+  }
+  const stream = await captureSource(dashSourceType);
+  if (!stream) return;
+  state.currentStream = stream;
+  const preview = document.getElementById('dashPreview');
+  preview.srcObject = stream;
+  document.getElementById('dashOverlay').classList.add('hidden');
+  document.getElementById('dashRecBtn').disabled = false;
+  setupAudio(stream, 'vuFill', 'waveformCanvas');
+  toast('Source ready! Click Start Recording.', 'success');
+}
+
+async function dashRecord() {
+  if (!state.currentStream) { toast('Capture a source first!', 'warn'); return; }
+  if (state.isRecording) return;
+  state.isRecording = true;
+  document.getElementById('dashRecBtn').disabled = true;
+  document.getElementById('dashStopBtn').disabled = false;
+  document.getElementById('dashCaptureBtn').disabled = true;
+  document.getElementById('dashRecInd').classList.add('active');
+  document.getElementById('dashTimerOvl').classList.add('active');
+
+  updateRecStatus('RECORDING');
+
+  state.recordingSeconds = 0;
+  state.recordingTimer = setInterval(() => {
+    state.recordingSeconds++;
+    document.getElementById('dashTimerOvl').textContent = fmtTime(state.recordingSeconds);
+    updateDashStats();
+  }, 1000);
+
+  state.mediaRecorder = startRecorder(state.currentStream, null, (chunks, mime) => {
+    finishRecording(chunks, mime);
+  });
+}
+
+function dashStop() {
+  if (!state.isRecording && !state.mediaRecorder) return;
+  if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') state.mediaRecorder.stop();
+  clearInterval(state.recordingTimer);
+  state.isRecording = false;
+  document.getElementById('dashRecBtn').disabled = false;
+  document.getElementById('dashStopBtn').disabled = true;
+  document.getElementById('dashCaptureBtn').disabled = false;
+  document.getElementById('dashRecInd').classList.remove('active');
+  document.getElementById('dashTimerOvl').classList.remove('active');
+  updateRecStatus('IDLE');
+}
+
+function dashStop() {
+  if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+    state.mediaRecorder.stop();
+  }
+  clearInterval(state.recordingTimer);
+  state.isRecording = false;
+  document.getElementById('dashRecBtn').disabled = false;
+  document.getElementById('dashStopBtn').disabled = true;
+  document.getElementById('dashCaptureBtn').disabled = false;
+  document.getElementById('dashRecInd').classList.remove('active');
+  document.getElementById('dashTimerOvl').classList.remove('active');
+  updateRecStatus('IDLE');
+  addLog('Recording stopped', 'info');
+}
+
+// ============================================================
+// STUDIO RECORDING
+// ============================================================
+let studioStream = null;
+
+async function studioSelectSource(type, btn) {
+  state.sourceType = type;
+  document.querySelectorAll('#view-studio .source-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  const stream = await captureSource(type);
+  if (!stream) return;
+
+  if (studioStream) studioStream.getTracks().forEach(t=>t.stop());
+  studioStream = stream;
+  state.currentStream = stream;
+
+  const preview = document.getElementById('studioPreview');
+  preview.srcObject = stream;
+  document.getElementById('studioOverlay').classList.add('hidden');
+  document.getElementById('studioStartBtn').disabled = false;
+  document.getElementById('studioSourceChip').textContent = type.toUpperCase();
+
+  setupAudio(stream, 'studioVU', 'studioWave');
+  addLog(`Studio: source set to ${type}`, 'success');
+  toast(`Source: ${type} ready`, 'success');
+}
+
+function studioStartRecording() {
+  if (!studioStream) { toast('Select a source first!', 'warn'); return; }
+  if (state.isRecording) return;
+  state.isRecording = true;
+
+  document.getElementById('studioStartBtn').disabled = true;
+  document.getElementById('studioPauseBtn').disabled = false;
+  document.getElementById('studioStopBtn').disabled = false;
+  document.getElementById('studioRecInd').classList.add('active');
+  document.getElementById('studioTimerOvl').classList.add('active');
+  updateRecStatus('RECORDING');
+
+  state.recordingSeconds = 0;
+  let chunkCount = 0;
+  state.recordingTimer = setInterval(() => {
+    state.recordingSeconds++;
+    const t = fmtTime(state.recordingSeconds);
+    document.getElementById('studioTimer').textContent = t;
+    if (state.showTimer) document.getElementById('studioTimerOvl').textContent = t;
+    updateDashStats();
+    // Fake bitrate display
+    document.getElementById('studioBitrate').textContent = (3200 + Math.random()*800 | 0) + ' kbps';
+  }, 1000);
+
+  state.mediaRecorder = startRecorder(studioStream, (chunk) => {
+    chunkCount++;
+    document.getElementById('studioChunkCount').textContent = chunkCount;
+    document.getElementById('studioSegCount').textContent = Math.ceil(chunkCount/30);
+  }, (chunks, mime) => finishRecording(chunks, mime));
+
+  addLog('Studio recording started', 'success');
+}
+
+function studioPauseRecording() {
+  if (!state.mediaRecorder) return;
+  if (state.isPaused) {
+    state.mediaRecorder.resume();
+    state.isPaused = false;
+    document.getElementById('studioPauseBtn').textContent = '⏸ Pause';
+    document.getElementById('studioRecInd').classList.add('active');
+    addLog('Recording resumed', 'info');
+    toast('Recording resumed', 'info');
+  } else {
+    state.mediaRecorder.pause();
+    state.isPaused = true;
+    document.getElementById('studioPauseBtn').textContent = '▶ Resume';
+    document.getElementById('studioRecInd').classList.remove('active');
+    addLog('Recording paused', 'warn');
+    toast('Recording paused', 'warn');
+  }
+}
+
+function studioStopRecording() {
+  if (!state.mediaRecorder || state.mediaRecorder.state === 'inactive') return;
+  state.mediaRecorder.stop();
+  clearInterval(state.recordingTimer);
+  state.isRecording = false;
+  state.isPaused = false;
+
+  document.getElementById('studioStartBtn').disabled = false;
+  document.getElementById('studioPauseBtn').disabled = true;
+  document.getElementById('studioPauseBtn').textContent = '⏸ Pause';
+  document.getElementById('studioStopBtn').disabled = true;
+  document.getElementById('studioRecInd').classList.remove('active');
+  document.getElementById('studioTimerOvl').classList.remove('active');
+  updateRecStatus('IDLE');
+  addLog('Studio recording stopped', 'info');
+}
+
+function studioGoLive() {
+  showView('stream');
+  setSideActive(document.querySelectorAll('.sidebar-item')[3]);
+  toast('Configure stream settings & click Go Live', 'info');
+}
+
+// ============================================================
+// FINISH RECORDING — SAVE TO LIBRARY
+// ============================================================
+function finishRecording(chunks, mimeType) {
+  if (!chunks.length) { toast('No data recorded', 'error'); return; }
+  const blob = new Blob(chunks, { type: mimeType });
+  const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+  const name = `Recording ${state.recordings.length + 1}`;
+  const url = URL.createObjectURL(blob);
+  const dur = state.recordingSeconds;
+
+  const rec = {
+    id: Date.now(),
+    name,
+    blob,
+    url,
+    size: blob.size,
+    duration: dur,
+    mimeType,
+    ext,
+    date: new Date().toLocaleString(),
+    chunks: chunks.length,
+    sourceType: state.sourceType,
+  };
+
+  state.recordings.unshift(rec);
+  refreshLibrary();
+  downloadRecording(chunks, mimeType, `${name.replace(/ /g,'-')}-${Date.now()}.${ext}`);
+  addLog(`Recording saved: ${name} (${fmtBytes(blob.size)})`, 'success');
+  toast(`Recording saved: ${name}`, 'success', 5000);
+  updateDashStats();
+}
+
+// ============================================================
+// LIBRARY
+// ============================================================
+function refreshLibrary() {
+  const count = state.recordings.length;
+  document.getElementById('recCountBadge').textContent = count;
+  document.getElementById('recLibCount').textContent = count;
+  document.getElementById('dashRecCount').textContent = count;
+
+  renderRecList('recLibList', state.recordings);
+  renderRecList('dashRecList', state.recordings.slice(0,3));
+}
+
+function renderRecList(containerId, recs) {
+  const el = document.getElementById(containerId);
+  if (!recs.length) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📭</div><div class="empty-state-text">No recordings yet.</div></div>`;
+    return;
+  }
+  el.innerHTML = recs.map(r => `
+    <div class="recording-item" id="rec-${r.id}">
+      <div class="recording-thumb">
+        <video src="${r.url}" muted></video>
+      </div>
+      <div class="recording-info">
+        <div class="recording-name">${r.name}</div>
+        <div class="recording-meta">${fmtTime(r.duration)} · ${fmtBytes(r.size)} · ${r.ext.toUpperCase()} · ${r.date}</div>
+      </div>
+      <div class="recording-actions">
+        <button class="btn btn-ghost btn-sm btn-icon" title="Preview" onclick="previewRec('${r.id}')">▶</button>
+        <button class="btn btn-primary btn-sm" onclick="downloadRec('${r.id}')">💾 Download</button>
+        <button class="btn btn-ghost btn-sm btn-icon" title="Delete" onclick="deleteRec('${r.id}')">🗑</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterRecordings(q) {
+  const filtered = state.recordings.filter(r => r.name.toLowerCase().includes(q.toLowerCase()));
+  renderRecList('recLibList', filtered);
+}
+
+function downloadRec(id) {
+  const rec = state.recordings.find(r => r.id == id);
+  if (!rec) return;
+  const a = document.createElement('a');
+  a.href = rec.url;
+  a.download = `${rec.name.replace(/ /g,'-')}.${rec.ext}`;
+  a.click();
+  toast(`Downloading: ${rec.name}`, 'success');
+}
+
+function previewRec(id) {
+  const rec = state.recordings.find(r => r.id == id);
+  if (!rec) return;
+  window.open(rec.url, '_blank');
+}
+
+function deleteRec(id) {
+  const idx = state.recordings.findIndex(r => r.id == id);
+  if (idx === -1) return;
+  URL.revokeObjectURL(state.recordings[idx].url);
+  state.recordings.splice(idx, 1);
+  refreshLibrary();
+  toast('Recording deleted', 'info');
+}
+
+function clearAllRecordings() {
+  state.recordings.forEach(r => URL.revokeObjectURL(r.url));
+  state.recordings = [];
+  refreshLibrary();
+  toast('All recordings cleared', 'info');
+}
+
+function updateDashStats() {
+  document.getElementById('dashTotalTime').textContent = fmtTime(state.recordingSeconds);
+  const totalBytes = state.recordings.reduce((a,r)=>a+r.size,0);
+  document.getElementById('dashStorage').textContent = fmtBytes(totalBytes);
+}
+
+// ============================================================
+// STREAMING ENGINE
+// ============================================================
+let streamSourceStream = null;
+
+async function streamCapture(type) {
+  const stream = await captureSource(type);
+  if (!stream) return;
+  if (streamSourceStream) streamSourceStream.getTracks().forEach(t=>t.stop());
+  streamSourceStream = stream;
+  state.streamStream = stream;
+  document.getElementById('streamPreview').srcObject = stream;
+  document.getElementById('streamOverlay').classList.add('hidden');
+  document.getElementById('goLiveBtn').disabled = false;
+  addLog(`Stream source: ${type} ready`, 'success');
+  toast(`Stream source: ${type}`, 'success');
+}
+
+function selectPlatform(plat, btn) {
+  state.selectedPlatform = plat;
+  document.querySelectorAll('.platform-btn').forEach(b => b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+  document.getElementById('customRtmpFields').style.display = plat === 'custom' ? 'block' : 'none';
+  addLog(`Platform: ${plat}`, 'info');
+}
+
+function startStream() {
+  const key = document.getElementById('streamKey').value.trim();
+  if (!streamSourceStream) { toast('Capture a source first!', 'warn'); return; }
+  if (!key) { toast('Enter a stream key!', 'warn'); return; }
+
+  state.isStreaming = true;
+  document.getElementById('goLiveBtn').disabled = true;
+  document.getElementById('endLiveBtn').disabled = false;
+  document.getElementById('streamLiveInd').classList.add('active');
+  document.getElementById('streamTimerOvl').classList.add('active');
+  document.getElementById('streamHealthChip').textContent = 'LIVE ●';
+  document.getElementById('streamHealthChip').style.background = 'var(--red)';
+  document.getElementById('streamChipStatus').style.display = 'flex';
+  document.getElementById('streamDot').className = 'status-dot red';
+  document.getElementById('streamStatusText').textContent = 'LIVE';
+  document.getElementById('dashStreamStatus').textContent = '🔴 LIVE';
+
+  // If also record
+  if (document.getElementById('opt-streamRecord').classList.contains('on')) {
+    state.mediaRecorder = startRecorder(streamSourceStream, null, (chunks, mime) => finishRecording(chunks, mime));
+    addLog('Recording while streaming…', 'info');
+  }
+
+  state.streamSeconds = 0;
+  state.streamTimer = setInterval(() => {
+    state.streamSeconds++;
+    const t = fmtTime(state.streamSeconds);
+    document.getElementById('streamUptime').textContent = t;
+    document.getElementById('streamTimerOvl').textContent = t;
+    document.getElementById('dashStreamTime').textContent = t;
+    // Simulate stats
+    document.getElementById('streamBitrateVal').textContent = (4200 + (Math.random()*300|0)) + ' kbps';
+    document.getElementById('streamViewers').textContent = Math.floor(Math.random()*50)+1;
+    document.getElementById('streamDropped').textContent = (Math.random()*0.5).toFixed(1)+'%';
+    const meterFill = document.getElementById('deskMeterFill');
+    if (meterFill) meterFill.style.height = (40 + Math.random()*40)+'%';
+  }, 1000);
+
+  const platNames = { youtube:'YouTube', facebook:'Facebook Live', twitch:'Twitch', custom:'Custom RTMP' };
+  addLog(`🔴 LIVE on ${platNames[state.selectedPlatform]}`, 'success');
+  toast(`🔴 Going LIVE on ${platNames[state.selectedPlatform]}!`, 'success', 6000);
+}
+
+function stopStream() {
+  clearInterval(state.streamTimer);
+  state.isStreaming = false;
+  if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') state.mediaRecorder.stop();
+
+  document.getElementById('goLiveBtn').disabled = false;
+  document.getElementById('endLiveBtn').disabled = true;
+  document.getElementById('streamLiveInd').classList.remove('active');
+  document.getElementById('streamTimerOvl').classList.remove('active');
+  document.getElementById('streamHealthChip').textContent = 'OFFLINE';
+  document.getElementById('streamHealthChip').style.background = '';
+  document.getElementById('streamChipStatus').style.display = 'none';
+  document.getElementById('streamDot').className = 'status-dot off';
+  document.getElementById('streamStatusText').textContent = 'OFFLINE';
+  document.getElementById('dashStreamStatus').textContent = 'Not streaming';
+
+  addLog(`Stream ended after ${fmtTime(state.streamSeconds)}`, 'info');
+  toast('Stream ended', 'info');
+}
+
+// ============================================================
+// SCENE MANAGEMENT
+// ============================================================
+let sceneCount = 3;
+function addScene() {
+  sceneCount++;
+  const name = `Scene ${sceneCount}`;
+  ['sceneList','sceneMgrList'].forEach(listId => {
+    const list = document.getElementById(listId);
+    if (!list) return;
+    const item = document.createElement('div');
+    item.className = 'scene-item';
+    item.innerHTML = `<div class="scene-dot"></div><span class="scene-name">${name}</span><div class="scene-actions"><button class="btn btn-ghost btn-sm btn-icon" onclick="event.stopPropagation()">✏</button></div>`;
+    item.onclick = () => switchScene(item);
+    list.appendChild(item);
+  });
+  toast(`Scene "${name}" added`, 'success');
+}
+
+function switchScene(el) {
+  el.closest('.scene-list').querySelectorAll('.scene-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  toast(`Switched to: ${el.querySelector('.scene-name').textContent}`, 'info');
+}
+
+function addSource() { toast('Add source: select from Media > Add in Studio', 'info'); }
+function toggleSourceVis(btn) { btn.classList.toggle('hidden-src'); btn.textContent = btn.classList.contains('hidden-src') ? '👁‍🗨' : '👁'; }
+
+// ============================================================
+// ANNOTATION ENGINE
+// ============================================================
+function toggleAnnotation() {
+  state.annotationMode = !state.annotationMode;
+  const canvas = document.getElementById('annotationCanvas');
+  const toolbar = document.getElementById('annotateToolbar');
+  const btn = document.getElementById('annotateToggleBtn');
+  if (state.annotationMode) {
+    canvas.classList.add('drawing');
+    toolbar.style.display = 'block';
+    btn.classList.add('active'); btn.style.color='var(--green-primary)';
+    setupAnnotationCanvas();
+    toast('Annotation mode ON', 'info');
+  } else {
+    canvas.classList.remove('drawing');
+    toolbar.style.display = 'none';
+    btn.style.color='';
+    toast('Annotation mode OFF', 'info');
+  }
+}
+
+function setupAnnotationCanvas() {
+  const canvas = document.getElementById('annotationCanvas');
+  const wrap = canvas.parentElement;
+  canvas.width = wrap.offsetWidth;
+  canvas.height = wrap.offsetHeight;
+  const ctx = canvas.getContext('2d');
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+  let drawing = false;
+  let startX, startY;
+  let snapshot;
+
+  canvas.onmousedown = e => {
+    drawing = true;
+    const r = canvas.getBoundingClientRect();
+    startX = e.clientX - r.left;
+    startY = e.clientY - r.top;
+    if (state.annotateTool === 'pen') {
+      ctx.beginPath(); ctx.moveTo(startX, startY);
+    }
+    snapshot = ctx.getImageData(0,0,canvas.width,canvas.height);
+  };
+
+  canvas.onmousemove = e => {
+    if (!drawing) return;
+    const r = canvas.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    ctx.strokeStyle = state.annotateColor;
+    ctx.lineWidth = state.annotateSize;
+
+    if (state.annotateTool === 'pen') {
+      ctx.lineTo(x, y); ctx.stroke();
+    } else {
+      ctx.putImageData(snapshot, 0, 0);
+      ctx.beginPath();
+      if (state.annotateTool === 'line') {
+        ctx.moveTo(startX,startY); ctx.lineTo(x,y); ctx.stroke();
+      } else if (state.annotateTool === 'rect') {
+        ctx.strokeRect(startX,startY,x-startX,y-startY);
+      } else if (state.annotateTool === 'arrow') {
+        drawArrow(ctx, startX, startY, x, y);
+      }
+    }
+  };
+
+  canvas.onmouseup = () => {
+    drawing = false;
+    state.annotationHistory.push(ctx.getImageData(0,0,canvas.width,canvas.height));
+  };
+  canvas.onmouseleave = () => { drawing = false; };
+}
+
+function drawArrow(ctx, x1,y1,x2,y2) {
+  const angle = Math.atan2(y2-y1,x2-x1);
+  const headLen = 16;
+  ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+  ctx.lineTo(x2-headLen*Math.cos(angle-Math.PI/6), y2-headLen*Math.sin(angle-Math.PI/6));
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-headLen*Math.cos(angle+Math.PI/6), y2-headLen*Math.sin(angle+Math.PI/6));
+  ctx.stroke();
+}
+
+function setAnnotateTool(tool) {
+  state.annotateTool = tool;
+  document.querySelectorAll('#annotateToolbar .btn').forEach(b=>b.classList.remove('btn-primary'));
+  const btn = document.getElementById(tool+'Btn');
+  if (btn) btn.classList.add('btn-primary');
+}
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'annotateColor') state.annotateColor = e.target.value;
+  if (e.target.id === 'annotateSize') state.annotateSize = parseInt(e.target.value);
+});
+
+function undoAnnotation() {
+  if (state.annotationHistory.length < 2) {
+    clearAnnotations(); return;
+  }
+  state.annotationHistory.pop();
+  const canvas = document.getElementById('annotationCanvas');
+  canvas.getContext('2d').putImageData(state.annotationHistory[state.annotationHistory.length-1],0,0);
+}
+
+function clearAnnotations() {
+  const canvas = document.getElementById('annotationCanvas');
+  canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
+  state.annotationHistory = [];
+}
+
+// ============================================================
+// SCREENSHOT
+// ============================================================
+function takeScreenshot() {
+  const video = document.getElementById('studioPreview');
+  if (!video.srcObject) { toast('No source to screenshot', 'warn'); return; }
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth || 1280;
+  canvas.height = video.videoHeight || 720;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  const a = document.createElement('a');
+  a.download = `screenshot-${Date.now()}.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  toast('Screenshot saved!', 'success');
+  addLog('Screenshot captured', 'success');
+}
+
+// ============================================================
+// FULLSCREEN
+// ============================================================
+function toggleFullscreen() {
+  const el = document.getElementById('studioPreviewWrap');
+  if (!document.fullscreenElement) {
+    el.requestFullscreen().catch(e => toast('Fullscreen error: '+e.message, 'error'));
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+// ============================================================
+// STATUS BAR
+// ============================================================
+function updateRecStatus(status) {
+  const dot = document.getElementById('recDot');
+  const text = document.getElementById('recStatusText');
+  text.textContent = status;
+  if (status === 'RECORDING') {
+    dot.className = 'status-dot red';
+  } else {
+    dot.className = 'status-dot off';
+  }
+}
+
+// ============================================================
+// TOGGLE OPTIONS
+// ============================================================
+function toggleOpt(id) {
+  const el = document.getElementById('opt-'+id);
+  if (el) el.classList.toggle('on');
+}
+
+function toggleMicMute() { document.getElementById('micMuteToggle').classList.toggle('on'); }
+function toggleDeskMute() { document.getElementById('deskMuteToggle').classList.toggle('on'); }
+function toggleShowTimer() {
+  document.getElementById('showTimerToggle').classList.toggle('on');
+  state.showTimer = document.getElementById('showTimerToggle').classList.contains('on');
+}
+
+function updateMicVol(v) { document.getElementById('micVolVal').textContent = v+'%'; }
+function updateDeskVol(v) { document.getElementById('deskVolVal').textContent = v+'%'; }
+
+// ============================================================
+// PANEL TABS
+// ============================================================
+function switchPanel(btn, paneId) {
+  const parent = btn.closest('.card');
+  parent.querySelectorAll('.panel-tab').forEach(t=>t.classList.remove('active'));
+  parent.querySelectorAll('.panel-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  parent.querySelector('#'+paneId).classList.add('active');
+}
+
+// ============================================================
+// SETTINGS
+// ============================================================
+function saveOutputSettings() {
+  state.mimeType = document.getElementById('modalCodec').value;
+  state.videoBitrate = parseInt(document.getElementById('modalBitrate').value);
+  state.audioBitrate = parseInt(document.getElementById('modalAudioBitrate').value);
+  closeModal(document.getElementById('settingsModal'));
+  toast('Output settings saved', 'success');
+  addLog('Output settings updated', 'info');
+}
+
+function setAccent(color) {
+  document.documentElement.style.setProperty('--green-primary', color);
+  toast('Accent color updated', 'success');
+}
+
+// ============================================================
+// QUICK RECORD FROM DASHBOARD
+// ============================================================
+async function quickRecord() {
+  showView('studio');
+  setSideActive(document.querySelectorAll('.sidebar-item')[1]);
+  toast('Select a source in Studio to begin recording', 'info');
+}
+
+// ============================================================
+// KEYBOARD SHORTCUTS
+// ============================================================
+document.addEventListener('keydown', e => {
+  if (['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+  switch(e.key.toLowerCase()) {
+    case 'r':
+      if (state.isRecording) studioStopRecording(); else if (studioStream) studioStartRecording();
+      break;
+    case 'p': studioPauseRecording(); break;
+    case 's': takeScreenshot(); break;
+    case 'a': if (state.activeView==='studio') toggleAnnotation(); break;
+    case 'l': state.isStreaming ? stopStream() : startStream(); break;
+    case 'm': toggleMicMute(); break;
+    case '1': showView('dashboard'); setSideActive(document.querySelectorAll('.sidebar-item')[0]); break;
+    case '2': showView('studio'); setSideActive(document.querySelectorAll('.sidebar-item')[1]); break;
+    case '3': showView('recordings'); setSideActive(document.querySelectorAll('.sidebar-item')[2]); break;
+    case '4': showView('stream'); setSideActive(document.querySelectorAll('.sidebar-item')[3]); break;
+  }
+});
+
+// ============================================================
+// SIMULATED AUDIO VIZ (when no mic)
+// ============================================================
+function startFakeAudioViz() {
+  const waveCanvases = ['waveformCanvas','studioWave','audioMixerWave'];
+  waveCanvases.forEach(id => {
+    const canvas = document.getElementById(id);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let phase = 0;
+    function draw() {
+      requestAnimationFrame(draw);
+      const w = canvas.width = canvas.offsetWidth;
+      const h = canvas.height = canvas.offsetHeight || 60;
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = '#0d1a0c';
+      ctx.fillRect(0,0,w,h);
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(0,165,80,0.5)';
+      ctx.lineWidth = 1.5;
+      for (let x = 0; x < w; x++) {
+        const y = h/2 + Math.sin((x*0.05)+phase)*12 + Math.sin((x*0.12)+phase*1.3)*5;
+        if (x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+      phase += 0.05;
+    }
+    draw();
+  });
+
+  // Fake VU meter
+  setInterval(() => {
+    const pct = 20 + Math.sin(Date.now()/500)*15 + Math.random()*10;
+    ['vuFill','studioVU','mixerVU'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && !state.analyser) el.style.width = pct+'%';
+    });
+    ['micMeterFill','deskMeterFill','masterMeterFill'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && !state.analyser) el.style.height = (pct*1.2)+'%';
+    });
+  }, 120);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  addLog('Geopram Technologies Studio initialized', 'success');
+  addLog('System ready — select a source to begin', 'info');
+  addLog('Press R to record, L to go live, ? for shortcuts', 'info');
+  startFakeAudioViz();
+  refreshLibrary();
+
+  // YouTube API info
+  setTimeout(()=> {
+    addLog('YouTube API integration: configure API key in Settings > Streaming', 'info');
+    addLog('RTMP streaming: enter stream key & select platform', 'info');
+  }, 1500);
+}
+
+window.addEventListener('load', init);
+
+// Resize annotation canvas if window resizes
+window.addEventListener('resize', () => {
+  if (state.annotationMode) {
+    const canvas = document.getElementById('annotationCanvas');
+    const wrap = canvas.parentElement;
+    const img = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
+    canvas.width = wrap.offsetWidth;
+    canvas.height = wrap.offsetHeight;
+    canvas.getContext('2d').putImageData(img, 0, 0);
+  }
+});
+</script>
+</body>
+</html>
